@@ -1,0 +1,4 @@
+# Miljöfiler med hemligheter – aldrig committa dessa
+env_backend.env
+env_frontend.env
+env_db.env

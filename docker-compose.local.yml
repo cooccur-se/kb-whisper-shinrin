@@ -1,0 +1,100 @@
+services:
+  frontend:
+    image: ghcr.io/eneo-ai/eneo-frontend:latest
+    ports:
+      - "3000:3000"
+    env_file: env_frontend.env
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - eneo
+    restart: unless-stopped
+
+  backend:
+    image: ghcr.io/eneo-ai/eneo-backend:latest
+    ports:
+      - "8000:8000"
+    env_file: env_backend.env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      db_init:
+        condition: service_completed_successfully
+    volumes:
+      - backend_data:/app/data
+      - tmp_data:/tmp/eneo
+    networks:
+      - eneo
+    # Gör det möjligt för Docker-containers att nå Ollama på Mac-hosten
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  worker:
+    image: ghcr.io/eneo-ai/eneo-backend:latest
+    env_file: env_backend.env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      db_init:
+        condition: service_completed_successfully
+    volumes:
+      - backend_data:/app/data
+      - tmp_data:/tmp/eneo
+    networks:
+      - eneo
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  db_init:
+    image: ghcr.io/eneo-ai/eneo-backend:latest
+    env_file: env_backend.env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - eneo
+    restart: "no"
+
+  db:
+    image: pgvector/pgvector:pg16
+    env_file: env_db.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - eneo
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - eneo
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  backend_data:
+  tmp_data:
+
+networks:
+  eneo:
+    driver: bridge

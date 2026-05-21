@@ -1,0 +1,8 @@
+# ============================================================
+# Eneo Databas - PostgreSQL-konfiguration
+# Kopiera till env_db.env
+# ============================================================
+
+POSTGRES_DB=eneo
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=CHANGE_ME_DB_PASSWORD

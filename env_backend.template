@@ -1,0 +1,48 @@
+# ============================================================
+# Eneo Backend - Lokal Mac-konfiguration
+# Kopiera till env_backend.env och fyll i dina värden
+# ============================================================
+
+# --- Databas ---
+DATABASE_URL=postgresql+asyncpg://postgres:CHANGE_ME_DB_PASSWORD@db:5432/eneo
+
+# --- Redis ---
+REDIS_URL=redis://redis:6379
+
+# --- Säkerhet (genereras automatiskt av setup.sh) ---
+JWT_SECRET=CHANGE_ME_JWT_SECRET
+URL_SIGNING_KEY=CHANGE_ME_URL_SIGNING_KEY
+
+# --- Publik URL (localhost för lokal utveckling) ---
+PUBLIC_ORIGIN=http://localhost:3000
+
+# --- Standard-användare (skapas vid första start) ---
+DEFAULT_TENANT_NAME=Lokal
+DEFAULT_USER_EMAIL=user@example.com
+DEFAULT_USER_PASSWORD=Password1!
+
+# ============================================================
+# AI-modeller - välj minst ett alternativ
+# ============================================================
+
+# --- Ollama (lokal AI, rekommenderat) ---
+# Ollama körs på din Mac och är åtkomlig via host.docker.internal
+VLLM_MODEL_URL=http://host.docker.internal:11434
+VLLM_API_KEY=ollama-local-key
+TENANT_CREDENTIALS_ENABLED=false
+
+# --- OpenAI (valfritt, lägg till din nyckel om du vill) ---
+# OPENAI_API_KEY=sk-proj-...
+
+# --- Anthropic (valfritt) ---
+# ANTHROPIC_API_KEY=sk-ant-...
+
+# ============================================================
+# Valfria integrationer
+# ============================================================
+
+# --- Tavily webbsökning (valfritt) ---
+# TAVILY_API_KEY=tvly-...
+
+# --- Infinity (lokala embeddings, valfritt) ---
+# INFINITY_URL=http://host.docker.internal:7997

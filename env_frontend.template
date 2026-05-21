@@ -1,0 +1,21 @@
+# ============================================================
+# Eneo Frontend - Lokal Mac-konfiguration
+# Kopiera till env_frontend.env och fyll i dina värden
+# ============================================================
+
+# --- Backend-URL:er ---
+# Server-side (container-till-container via Docker-nätverket)
+ENEO_BACKEND_URL=http://backend:8000
+ENEO_BACKEND_SERVER_URL=http://backend:8000
+# Client-side (webbläsaren på din Mac)
+PUBLIC_ENEO_BACKEND_URL=http://localhost:8000
+
+# --- Säkerhet (MÅSTE matcha JWT_SECRET i env_backend.env) ---
+JWT_SECRET=CHANGE_ME_JWT_SECRET
+
+# --- Ursprung ---
+ORIGIN=http://localhost:3000
+PUBLIC_ORIGIN=http://localhost:3000
+
+# --- Node-miljö ---
+NODE_ENV=production
